@@ -1,0 +1,7 @@
+target/
+uploads/
+.env
+src/main/.env
+cp.txt
+package-lock.json
+*.log
