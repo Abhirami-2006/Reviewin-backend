@@ -1,153 +1,134 @@
-# ReviewIn – Backend
+<div align="center">
 
-ReviewIn is a peer review platform that enables teachers to create classes, manage assignments, grade submissions, and facilitate structured peer reviews. This backend provides secure REST APIs, authentication, file management, and database operations using Spring Boot.
+# ReviewIn — Backend
+
+**Spring Boot · REST APIs · Academic Peer Review**
+
+A Spring Boot backend for a collaborative peer-review platform supporting teacher and student workflows.
+
+</div>
 
 ---
 
-## Features
+## Overview
 
-- Secure user authentication with JWT
+ReviewIn is designed to help teachers manage classes and assignments while enabling students to submit work and participate in structured peer reviews.
+
+This repository contains the backend service. The React frontend is maintained separately in [Reviewin-frontend](https://github.com/Abhirami-2006/Reviewin-frontend).
+
+## Backend Capabilities
+
+The documented backend scope includes:
+
+- JWT-based authentication
 - Email OTP verification during registration
-- Role-based access control (Teacher & Student)
-- Class creation and enrollment management
+- Role-based access for teachers and students
+- Class creation and student enrollment
 - Assignment creation and submission
-- File upload and download support
+- File upload and download
 - Grade management
-- Peer review workflow
-- Input validation and global exception handling
+- Peer-review workflows
+- Input validation and exception handling
 
----
+## Technology Stack
 
-## Tech Stack
+| Area | Technology |
+|---|---|
+| Language | Java 17 |
+| Framework | Spring Boot 3 |
+| Security | Spring Security, JWT |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL |
+| Build | Maven |
+| Email | Spring JavaMailSender |
 
-- Java 17
-- Spring Boot 3
-- Spring Security
-- JWT Authentication
-- Spring Data JPA
-- Hibernate
-- MySQL
-- Maven
-- JavaMailSender
+## Architecture
 
----
-
-## Project Architecture
-
-```
-Client (React)
-       │
-       ▼
-Spring Boot REST APIs
-       │
-       ▼
-Spring Security + JWT
-       │
-       ▼
-Spring Data JPA
-       │
-       ▼
-MySQL Database
+```text
+React frontend
+      |
+      v
+Spring Boot REST API
+      |
+      +---- Spring Security and JWT
+      |
+      v
+Spring Data JPA / Hibernate
+      |
+      v
+MySQL
 ```
 
----
+## Run Locally
 
-## API Modules
-
-- Authentication
-- User Management
-- Class Management
-- Enrollment Management
-- Assignment Management
-- Submission Management
-- Grade Management
-- Peer Review Management
-
----
-
-## Running the Project
-
-### Clone Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Abhirami-2006/Reviewin-backend.git
+cd Reviewin-backend
 ```
 
-### Configure Environment Variables
+### 2. Configure the database and credentials
 
-Create a `.env` file:
+Create a local environment configuration using the variable names expected by the application. Example values:
 
 ```env
 DB_NAME=reviewin_db
 DB_USER=root
-DB_PASS=your_password
-
-JWT_SECRET=your_secret_key
-
-MAIL_USERNAME=your_email@gmail.com
-MAIL_PASSWORD=your_app_password
+DB_PASS=your_local_password
+JWT_SECRET=replace_with_a_strong_secret
+MAIL_USERNAME=your_email@example.com
+MAIL_PASSWORD=your_mail_app_password
 ```
 
----
+Do not commit real passwords, tokens, or mail credentials. Confirm the exact configuration keys against the application source before running.
 
-### Start Backend
+### 3. Start the service
 
 ```bash
 mvn spring-boot:run
 ```
 
-Backend runs at:
+The README's documented local service URL is:
 
-```
+```text
 http://localhost:8080
 ```
 
----
+## Main API Areas
 
-## Database
-
-Database: **MySQL**
-
-Main tables include:
-
-- Users
-- OTP Verifications
-- Classes
-- Class Enrollments
-- Assignments
-- Submissions
+- Authentication and user management
+- Class and enrollment management
+- Assignment management
+- Submission and file handling
 - Grades
-- Peer Reviews
+- Peer reviews
 
----
+For exact routes and request formats, refer to the controller implementations in the source.
+
+## Related Repository
+
+- **Frontend:** [Reviewin-frontend](https://github.com/Abhirami-2006/Reviewin-frontend)
 
 ## Team Project
 
-This project was developed collaboratively by a team of three members.
+ReviewIn was developed collaboratively by a team of three members. Individual contributions should be documented using the actual tasks completed by the repository owner; this README does not assume unverified ownership of backend modules.
 
-### My Contributions
+## Potential Improvements
 
-> Replace this section with your actual contributions.
+- Add API documentation with OpenAPI/Swagger
+- Add unit and integration tests
+- Add Docker-based local development
+- Add deployment and CI/CD instructions
 
-Examples:
+## Project Status
 
-- Implemented backend REST APIs
-- Developed authentication workflow
-- Integrated MySQL database
-- Tested and debugged APIs
-
----
-
-## Future Enhancements
-
-- Docker deployment
-- AWS deployment
-- Swagger/OpenAPI documentation
-- Unit & Integration testing
-- CI/CD pipeline
+Academic team project. This repository documents the backend scope and setup; production readiness should not be inferred from the feature list alone.
 
 ---
 
-## License
+<div align="center">
 
-Educational Project
+Built as a collaborative full-stack software engineering project.
+
+</div>
